@@ -1,0 +1,326 @@
+# DevineArch — Church Maintenance Web App (Wireframe v1)
+
+> Scope: Core ChMS + Facilities. Desktop‑first with responsive mobile views. Kiosk PWA for Check‑In. AI: KRONOS assist across modules.
+
+---
+
+## 0) Information Architecture
+
+**Top‑level nav (left sidebar on desktop, drawer on mobile):**
+
+1. Dashboard
+2. People
+3. Events & Calendar
+4. Check‑In
+5. Facilities (Work Orders, Assets, PM)
+6. Worship Planning
+7. Giving & Accounting
+8. Communications
+9. Church Connect (Portal)
+10. Reports
+11. Admin (Settings)
+12. KRONOS AI
+
+**Utility bar (top‑right):** Global search • Quick add (+) • Alerts • Messages • Profile • Org switcher
+
+---
+
+## 1) Global Layout
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│ Logo  | Search (⌘K)                              | Alerts | Profile │
+├───────────────┬──────────────────────────────────────────────────────┤
+│ Nav (icons +  │  Page Title                                  [Help] │
+│ labels)       │  Breadcrumbs                                   ⋮    │
+│ Dashboard     │  Content area: cards / tables / forms / charts       │
+│ People        │  Sticky footer actions when forms are dirty          │
+│ …             │                                                      │
+└───────────────┴──────────────────────────────────────────────────────┘
+```
+
+**Design system:** Cards, tables, data filters, stepper forms, modals, drawers, toasts, empty‑states, skeleton loaders.
+
+**Roles & access:** Super Admin, Pastor/Leader, Facilities Manager, Volunteers, Finance, Check‑In/Kiosk, Read‑only.
+
+---
+
+## 2) Dashboard
+
+**Widgets (configurable):**
+
+* Today’s Services & Rooms (calendar tiles)
+* Open Work Orders by Priority/Location (bar chart + table)
+* Check‑In Live Counter (adults/kids) + label printer status
+* Volunteer Coverage Heatmap (red = gaps)
+* Giving Snapshot (MTD vs last month)
+* Alerts: compliance, 10DLC registration, overdue PM
+* KRONOS cards: “Predicted nursery overflow at 10:30am; suggest +2 volunteers” → \[Apply]
+
+**Wireframe:**
+
+```
+[ Services Today ] [ Work Orders ] [ Check‑In Live ]
+[ Volunteer Gaps ] [ Giving MTD ] [ KRONOS Insights ]
+```
+
+---
+
+## 3) People (CRM)
+
+**List view:** Filters (tags, ministries, last attended, donors, volunteers). Columns: Name, Family, Status, Last Seen, Tags, Notes.
+
+**Profile:**
+
+* Header: Name, photo, family links, status, tags
+* Tabs: Overview | Attendance | Giving | Serving | Notes | Documents
+* Right rail: Quick actions (message, add note, task, follow‑up)
+
+**Quick Add drawer:** Person/Family with minimal fields + deferred enrichment.
+
+---
+
+## 4) Events & Calendar
+
+**Month/Week/Day views** with filters by campus/room/ministry.
+
+**Event drawer:** Title, type, date/time, rooms/assets, registration (free/paid), capacities, childcare, attachments.
+
+**Registration list:** Attendee table with checkboxes, payments, QR code, export.
+
+**Conflict checker:** room/asset collision alerts with suggested alternatives.
+
+---
+
+## 5) Check‑In
+
+**Modes:** Admin view • Kiosk Self‑Check‑In (PWA) • Staffed Station
+
+**Admin view:**
+
+* Sessions list (by service/class) with live counts
+* Printer status panel (DYMO/Zebra agents)
+* Settings: labels, guardian codes, medical notes, emergency flow
+
+**Kiosk screen (PWA):**
+
+```
+[Logo]
+Find your family:  [  Phone / Name  ]  [ QR ]
+Results → Select person(s) → Print labels → Done
+Footer: Language • Need help
+```
+
+**Emergency modal:** Trigger alert to security channel, print emergency label, log incident.
+
+---
+
+## 6) Facilities
+
+### 6.1 Work Orders
+
+**List:** Filters: status, priority, campus, category, assignee, due. Columns: ID, Title, Location, Priority, Due, Assignee, Age.
+
+**Board view:** Columns by Status (New, In Progress, Waiting Parts, On Hold, Done).
+
+**Detail:**
+
+* Header: Title, priority badge, SLA countdown
+* Tabs: Overview | Activity | Parts | Photos | Related assets | Subtasks
+* Right rail: Location, requester, watchers, cost, time log
+* Actions: Assign, Change status, Add part, Add photo, Comment, Close
+
+**Create WO (stepper):**
+
+1. What’s wrong (text + category + photos) → 2) Where (campus/room) → 3) When (due/SLA) → 4) Who (assignee) → 5) Parts estimate
+
+### 6.2 Assets
+
+**List:** Asset ID, Name, Type, Location, Manufacturer, Serial, Warranty, Next PM, Health.
+
+**Detail:**
+
+* Overview: specs, QR code, purchase/warranty, location
+* PM schedule: rules (e.g., every 3 months) + generated tasks
+* Logs: service history, costs, parts
+* Files: manuals, invoices, photos
+
+### 6.3 Preventive Maintenance (PM)
+
+* Calendar/list of upcoming PM tasks
+* Generate work orders from PM rules
+* Missed PM alerts
+
+### 6.4 Inventory
+
+* Parts catalog: SKU, description, bin, min/max, on‑hand, reserved
+* Reorder suggestions; vendor info; receive stock
+
+---
+
+## 7) Worship Planning
+
+**Plan page:** Order of service (drag/sort), songs with keys, time estimates, roles, attached resources.
+
+**Team scheduling:** Matrix of people vs positions; send requests; accept/decline; auto‑fill by KRONOS.
+
+**Song library:** Title, key, BPM, arrangements, lyrics/chords, CCLI fields, attachments.
+
+---
+
+## 8) Giving & Accounting
+
+**Giving:** Dashboard, batches, donors, statements, pledges, online settings (fee cover, recurring), exports.
+
+**Accounting (fund‑based):**
+
+* Chart of accounts
+* Transactions (journal, bank import)
+* Budgets per fund
+* Reconciliation
+* Reports (P\&L by fund, Balance Sheet, Cash Flow)
+
+---
+
+## 9) Communications
+
+**Campaigns:** Email, SMS, WhatsApp link; audiences from smart lists.
+
+**Templates:** Receipts, follow‑ups, volunteer reminders, emergency.
+
+**10DLC wizard (US):** Brand registration, campaign types, template review, status.
+
+**Inbox:** Two‑way threads where supported; merge with person profile.
+
+---
+
+## 10) Church Connect (Portal)
+
+**Builder:** Drag sections: Hero, About, Events, Give, Forms, Directory, Sermons.
+
+**Member area:** My profile, My giving, Registrations, Serving schedule, Directory opt‑in.
+
+**Public pages:** Events calendar, Give, Contact, Ministries.
+
+---
+
+## 11) Reports
+
+* Attendance trends, retention funnels
+* Volunteer coverage and no‑show rates
+* Work order MTTR/MTBF, cost by location, PM compliance
+* Giving trends, pledges, statements-ready export
+
+Each report: filters, chart + table, export CSV/PDF.
+
+---
+
+## 12) Admin
+
+* Organization: campuses, locations, rooms
+* Users & roles; SSO; MFA; audit log
+* Labels & printing (agents, templates)
+* Accounting setup (funds, COA, fiscal year)
+* Communications (SMS provider, templates, 10DLC)
+* Integrations: payment gateway, email, storage
+* Data import/export; retention; GDPR/consents; data residency
+
+---
+
+## 13) KRONOS AI (Global Panel)
+
+**Home:** Insight feed with explainability badges.
+
+**Assistants:**
+
+* Roster Planner: predicts gaps and proposes rosters
+* Facility Forecaster: predicts failures, suggests PM and parts
+* Check‑In Sentinel: abnormal patterns, suggests actions
+* Donor Signals: propensity/churn with suggested outreach copy
+* Cleanup Bot: dedupe people, fix missing fields; batch review → apply
+
+**Action bar:** Natural language: “Create Sunday 10:30am roster with 4 greeters, 2 ushers, 6 nursery; print labels.”
+
+**Controls:** Risk threshold sliders, auto‑apply rules, sandbox mode to preview impacts.
+
+---
+
+## 14) Key User Flows (Wire steps)
+
+### A) Create Work Order
+
+1. New WO → Stepper → Submit → SLA timer starts → Assignee notified
+2. Add photos/parts → Status to In Progress → Log time
+3. Resolve → Capture cost & time → Close → PM schedule updates
+
+### B) Sunday Check‑In (Kiosk)
+
+1. Staff opens session → Printers green → QR signage displayed
+2. Families pre‑check or search → Print labels → Child in class → Live count
+3. Emergency? Trigger modal → Alert security → Log incident
+
+### C) Volunteer Rostering
+
+1. KRONOS proposes roster → Review conflicts → Send requests
+2. Accept/decline rollups → Backfill with suggestions → Lock schedule
+
+### D) 10DLC Setup
+
+1. Admin → Communications → 10DLC wizard
+2. Enter org data, select campaign types, add sample templates
+3. Status tracking → Approved → Send at compliant throughput
+
+---
+
+## 15) Data Model (high‑level)
+
+* Person, Family, Tag, Attendance
+* Event, Registration, Room, Resource
+* WorkOrder, Asset, PMRule, Part, Location, Vendor
+* ServicePlan, Song, Position, Schedule
+* Donation, Pledge, Fund, Account, Transaction, Budget
+* Message, Campaign, Template
+* Org, Campus, User, Role, AuditLog
+
+---
+
+## 16) Responsiveness & Kiosk
+
+* Breakpoints: ≥1280 desktop, 1024 tablet, ≤768 mobile
+* Tables collapse to cards; filters become drawer
+* Kiosk: fullscreen PWA, large hit targets, on‑screen keyboard, offline queue
+
+---
+
+## 17) States & UX Rules
+
+* Empty, loading, error, no‑permission states
+* Undo snackbars for destructive actions
+* Dirty‑form guard; autosave drafts
+* Bulk actions on lists; column chooser; saved views
+
+---
+
+## 18) Print & Hardware
+
+* Label templates: Child, Guardian, Security, Emergency
+* Headless print agent for Windows/Mac mini/Nuc; print queues per station
+* QR stickers on assets and rooms
+
+---
+
+## 19) Security & Compliance
+
+* RBAC, MFA, SSO (Google/Microsoft), IP allowlist (optional)
+* PII encryption at rest; field‑level privacy
+* Consent tracking for minors; data retention tools
+* Audit trails across critical ops
+
+---
+
+## 20) Roadmap Hints
+
+* v1: People, Events, Check‑In, Facilities WO/Assets/PM, Comms basic, KRONOS roster v0
+* v1.1: Giving, simple Accounting, Volunteer mobile app
+* v1.2: Worship Planning, Inventory, Donor AI
+* v1.3: Deeper analytics, 3rd‑party integrations

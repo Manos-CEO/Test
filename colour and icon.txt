@@ -1,0 +1,232 @@
+Apply the following design system consistently across EVERY screen, component, modal, form, table, and widget in the entire project.
+
+## DESIGN STYLE: SKEUOMORPHISM
+
+Every UI surface must feel tactile, physical, and layered — like real embossed paper, pressable buttons, and recessed panels. No flat design. No generic Material/Bootstrap aesthetics.
+
+### Core Skeuomorphic Rules:
+1. CARDS: Always use `linear-gradient(145deg)` from cardBg to surface color. Dual box-shadow: outer `6px 6px 16px shadow` + `inset 0 1px 0 highlight`. Border: `1px solid borderLight`.
+2. INSET PANELS (tables, inputs, wells): `box-shadow: inset 2px 2px 6px shadow, inset -1px -1px 4px highlight`. These simulate pressed/recessed surfaces.
+3. BUTTONS: Gradient background matching primary color. On mousedown/active: `transform: translateY(1px)` + reduce shadow to simulate physical press. Border-radius: 10px.
+4. INPUTS/TEXTFIELDS: Inset shadow like panels. On focus: subtle glow ring using primary color at 20% opacity.
+5. TOGGLE SWITCHES: Real track with inner shadow. Knob has gradient + glow shadow. Animate position with `cubic-bezier(0.4, 0, 0.2, 1)`.
+6. STATUS INDICATORS: Colored dots with matching `box-shadow: 0 0 8px color60` glow halo.
+7. PROGRESS BARS: Inset shadow track (recessed) with colored gradient fill.
+8. AVATARS: Rounded square (border-radius: 10-12px), gradient background, outer shadow.
+9. SIDEBAR NAV: Active item gets inset shadow (pressed look) + subtle background gradient. Inactive items are flat/transparent.
+10. MODALS: Frosted glass backdrop (`backdrop-filter: blur(20px)`), card uses same skeuomorphic shadow system.
+11. PAGE BACKGROUND: Radial gradient from subtle tinted center to base color — never a single flat color.
+
+---
+
+## COLOR SYSTEM — TWO MODES WITH SUN/MOON TOGGLE
+
+### DAY MODE (Pond Newt Palette — warm green-grey)
+| Token           | Hex       | Usage                                    |
+|-----------------|-----------|------------------------------------------|
+| bg              | #FEFEFE   | Page canvas                              |
+| bgSecondary     | #F4F4F4   | Secondary panels, table headers          |
+| surface         | #DFDFE2   | Card borders, dividers, subtle fills     |
+| muted           | #BEC0BF   | Disabled text, placeholders, inactive    |
+| accent          | #708A83   | Secondary buttons, labels, tags          |
+| primary         | #476E66   | CTAs, active nav, avatars, primary action|
+| text            | #2A3B37   | Headings, body text                      |
+| textSecondary   | #4A5C58   | Descriptions, metadata, captions         |
+| cardBg          | #FFFFFF   | Card base background                     |
+| shadow          | rgba(71,110,102,0.12)  | Outer shadows                 |
+| shadowDeep      | rgba(71,110,102,0.25)  | Deep/elevated shadows         |
+| insetShadow     | rgba(255,255,255,0.9)  | Inner highlight (light edge)  |
+| borderLight     | rgba(255,255,255,0.8)  | Top/left borders (light catch)|
+| borderDark      | rgba(190,192,191,0.4)  | Bottom/right borders          |
+| statusActive    | #4CAF50   | Active/online/confirmed                  |
+| statusPending   | #FF9800   | Pending/warning                          |
+| statusInactive  | #BEC0BF   | Inactive/disabled                        |
+| pageBackground  | radial-gradient(ellipse at 20% 0%, #e8efec 0%, #FEFEFE 50%, #F4F4F4 100%) |
+
+### NIGHT MODE (Branded SaaS Palette — cool grey-black)
+| Token           | Hex       | Usage                                    |
+|-----------------|-----------|------------------------------------------|
+| bg              | #080808   | Page canvas                              |
+| bgSecondary     | #121214   | Secondary panels, table headers          |
+| surface         | #1E1E20   | Card edges, subtle fills                 |
+| muted           | #706F70   | Disabled text, placeholders, inactive    |
+| accent          | #ACADB1   | Secondary buttons, labels, tags          |
+| primary         | #D4D8DF   | CTAs, active nav, primary actions        |
+| text            | #EBEDF1   | Headings, body text                      |
+| textSecondary   | #ACADB1   | Descriptions, metadata, captions         |
+| cardBg          | #1A1A1C   | Card base background                     |
+| shadow          | rgba(0,0,0,0.5)        | Outer shadows                 |
+| shadowDeep      | rgba(0,0,0,0.7)        | Deep/elevated shadows         |
+| insetShadow     | rgba(53,53,54,0.5)     | Inner highlight (light edge)  |
+| borderLight     | rgba(112,111,112,0.3)  | Top/left borders              |
+| borderDark      | rgba(8,8,8,0.6)        | Bottom/right borders          |
+| statusActive    | #66BB6A   | Active/online/confirmed                  |
+| statusPending   | #FFB74D   | Pending/warning                          |
+| statusInactive  | #706F70   | Inactive/disabled                        |
+| pageBackground  | radial-gradient(ellipse at 20% 0%, #1a1c1e 0%, #080808 50%, #000 100%) |
+
+### DAY/NIGHT TOGGLE COMPONENT
+- Position: top bar, right side
+- Shape: pill track (72x36px), circular knob (28px)
+- Day: track is green-grey gradient, knob is sun gradient (#FFD54F → #FFA726) with slow rotate animation
+- Night: track is dark blue-black gradient, knob is moon gradient (#CFD8DC → #90A4AE) with pulse glow animation, tiny star dots on the track
+- Transition: 500ms cubic-bezier(0.4, 0, 0.2, 1)
+- Toggle switches ALL tokens globally via CSS variables or theme context
+
+---
+
+## TYPOGRAPHY
+
+| Role            | Font                        | Weight | Size  | Use                          |
+|-----------------|-----------------------------|--------|-------|------------------------------|
+| Display/H1      | Newsreader (serif)          | 700    | 24px  | Page titles                  |
+| H2              | Newsreader (serif)          | 700    | 17px  | Card/section headings        |
+| H3              | Newsreader (serif)          | 600    | 15px  | Sub-headings                 |
+| Body            | Newsreader (serif)          | 400    | 14px  | Paragraph text, descriptions |
+| UI Labels       | DM Sans (sans-serif)        | 600    | 11px  | Table headers, tags, metadata|
+| Data/Numbers    | DM Sans (sans-serif)        | 700    | 22px  | Stat values, counters        |
+| Small/Caption   | DM Sans (sans-serif)        | 500    | 10px  | Timestamps, fine print       |
+
+Rationale: Newsreader evokes hymnal/liturgical print tradition. DM Sans provides modern clarity for data-heavy UI elements.
+
+---
+
+## APPLICATION MODULES (Apply design system to ALL)
+
+1. **Dashboard** — Stats cards (members, choir count, collections, attendance %), upcoming events list, Sunday song schedule, quick actions
+2. **Member Registry** — Searchable data table with avatar, name, role, choir assignment, attendance bar, status dot. Add/edit member modal with form fields using inset shadow style
+3. **Events Board** — Calendar view + list view toggle. Event cards with date badges (inset calendar squares), type color dots (service=green, practice=blue, rehearsal=orange, meeting=grey)
+4. **Song Schedule** — Drag-and-drop song list per service. Hymn cards showing number badge, title, hymnal source (NEH/Tamil Hymnal), musical key. Inset well for the schedule timeline
+5. **Practice Reminders** — Notification cards with bell icon, date/time, choir group tag. Toggle switches (skeuomorphic) for enable/disable per reminder
+6. **Photo Album** — Masonry grid of photos with rounded corners + outer shadow. Lightbox modal with frosted glass overlay. Upload area with dashed inset border
+7. **Music Library** — Multi-hymnal browser (NEH, Tamil Hymnal, Psalter). Filter tabs, search bar (inset), song detail panel with lyrics preview, audio player with skeuomorphic play/pause button
+8. **Finance/Collections** — Summary stat cards (monthly total, average, trend). Transaction table with amount, date, category, contributor. Donut/bar charts with skeuomorphic card containers
+9. **Reports** — Attendance trend charts, choir participation stats, financial summaries. Export buttons. All charts wrapped in skeuomorphic card containers
+
+---
+
+## COMPONENT LIBRARY PATTERNS
+
+### Skeuomorphic Card (reuse everywhere):
+background: linear-gradient(145deg, cardBg, bgSecondary)
+border-radius: 16px
+border: 1px solid borderLight
+box-shadow: 6px 6px 16px shadow, -4px -4px 12px insetShadow, inset 0 1px 0 borderLight
+padding: 20px
+
+### Inset Panel (tables, inputs, wells):
+background: linear-gradient(180deg, rgba(white,0.6) 0%, rgba(bgSecondary,0.3) 100%)  [day]
+background: linear-gradient(180deg, rgba(surface,0.4) 0%, rgba(cardBg,0.3) 100%)  [night]
+border-radius: 12px
+border: 1px solid borderLight
+box-shadow: inset 2px 2px 6px shadow, inset -1px -1px 4px insetShadow
+padding: 16px
+
+### Primary Button:
+background: linear-gradient(135deg, primary, accent)
+color: white
+border-radius: 10px
+box-shadow: 3px 3px 8px shadow, -1px -1px 4px insetShadow, inset 0 1px 0 rgba(255,255,255,0.15)
+On press: transform translateY(1px), reduce shadow
+
+### Table Row Hover:
+background: rgba(primary, 0.04) [day] / rgba(muted, 0.08) [night]
+transition: background 0.2s
+
+### Avatar Badge:
+width: 32-48px, border-radius: 10-12px
+background: linear-gradient(135deg, primary, accent)
+color: white, font: DM Sans bold
+box-shadow: 2px 2px 5px shadow
+
+### Sidebar Active Item:
+background: linear-gradient(135deg, rgba(primary,0.1), rgba(accent,0.08))  [day]
+background: linear-gradient(135deg, rgba(surface,0.8), rgba(cardBg,0.6))  [night]
+box-shadow: inset 2px 2px 5px shadow, inset -1px -1px 3px insetShadow
+border: 1px solid borderLight
+
+---
+
+## ANIMATIONS
+- Page load: staggered floatIn (opacity 0→1, translateY 12px→0) with 80ms delay per card
+- Toggle mode change: 600ms global opacity dip to 0.7 then restore, all color tokens transition 600ms cubic-bezier
+- Buttons: 150ms press/release
+- Hover states: 200ms transitions
+- Status dots active: subtle glow pulse
+- Sun icon: slow continuous rotate (20s)
+- Moon icon: glow pulse animation (3s ease-in-out infinite)
+
+---
+
+## TECH NOTES
+- Store theme mode in React context or global state
+- All color tokens as CSS variables OR a theme object passed via context
+- Fonts: Google Fonts — Newsreader (300-700, italic) + DM Sans (400-700)
+- Mobile responsive: sidebar collapses to bottom tab bar on <768px, cards stack single column
+- Accessibility: maintain WCAG AA contrast ratios — night mode text #EBEDF1 on #1A1A1C passes, day mode text #2A3B37 on #FFFFFF passes
+
+When building any screen, component, or feature for this project, ALWAYS reference this design system. Never use flat/generic styling. Every element must feel tactile, layered, and physically real.
+
+
+for icons
+
+## DESIGN STYLE: SKEUOMORPHISM
+
+Every UI surface must feel tactile, physical, and layered — like real embossed paper, pressable buttons, and recessed panels. No flat design. No generic Material/Bootstrap aesthetics.
+
+### Core Skeuomorphic Rules:
+1. CARDS: Always use `linear-gradient(145deg)` from cardBg to surface color. Dual box-shadow: outer `6px 6px 16px shadow` + `inset 0 1px 0 highlight`. Border: `1px solid borderLight`.
+2. INSET PANELS (tables, inputs, wells): `box-shadow: inset 2px 2px 6px shadow, inset -1px -1px 4px highlight`. These simulate pressed/recessed surfaces.
+3. BUTTONS: Gradient background matching primary color. On mousedown/active: `transform: translateY(1px)` + reduce shadow to simulate physical press. Border-radius: 10px.
+4. INPUTS/TEXTFIELDS: Inset shadow like panels. On focus: subtle glow ring using primary color at 20% opacity.
+5. TOGGLE SWITCHES: Real track with inner shadow. Knob has gradient + glow shadow. Animate position with `cubic-bezier(0.4, 0, 0.2, 1)`.
+6. STATUS INDICATORS: Colored dots with matching `box-shadow: 0 0 8px color60` glow halo.
+7. PROGRESS BARS: Inset shadow track (recessed) with colored gradient fill.
+8. AVATARS: Rounded square (border-radius: 10-12px), gradient background, outer shadow.
+9. SIDEBAR NAV: Active item gets inset shadow (pressed look) + subtle background gradient. Inactive items are flat/transparent.
+10. MODALS: Frosted glass backdrop (`backdrop-filter: blur(20px)`), card uses same skeuomorphic shadow system.
+11. PAGE BACKGROUND: Radial gradient from subtle tinted center to base color — never a single flat color.
+
+---
+
+## 3D SKEUOMORPHIC ICON SYSTEM
+
+### Icon Style Definition
+All icons in this project MUST follow a consistent 3D clay/plastic render style — NOT flat SVG, NOT emoji, NOT line icons. Think Pixar-meets-UI: soft rounded 3D objects with warm directional lighting, subtle shadows, and a toy-like tactile quality.
+
+### Icon Visual Properties:
+- **Geometry**: Soft, rounded, inflated 3D shapes — no hard edges or sharp corners. Every object looks slightly puffy like molded clay or soft plastic
+- **Lighting**: Single warm directional light from top-left (approx 10 o'clock). Creates a bright highlight on top-left surfaces and soft shadow on bottom-right
+- **Material**: Matte clay/plastic finish — not glossy, not metallic. Slight subsurface scattering feel. Think ceramic figurine or high-quality toy
+- **Colors**: Use the Pond Newt palette tones for day mode icons. Warm terracotta/copper (#C17A50, #D4956A) for accent objects like offering boxes, speakers, boards. Blue (#5B9BD5, #4A8BC2) for clothing/musical elements. Neutral warm greys for metal parts (mic stands, bell arch, keyboard body)
+- **Shadows**: Each icon casts a soft diffused drop shadow beneath it — NOT a hard CSS box-shadow but a rendered ambient occlusion shadow that's part of the icon image itself
+- **Background**: Transparent PNG — icons sit on any surface cleanly
+- **Perspective**: Slight 3/4 view or front-facing with subtle depth — never pure flat orthographic
+- **Size**: Render at 256x256px or 512x512px for crisp display. Use at 48-64px in the UI
+
+### Icon Set Required (15 icons minimum):
+
+| Icon Name             | Visual Description                                                                                     | Used In              |
+|-----------------------|--------------------------------------------------------------------------------------------------------|----------------------|
+| service-schedule      | A wooden notice board with "SERVICE SCHEDULE" header, lined paper with checkmark hearts/bullets         | Dashboard, Events    |
+| music-note            | A white paper/card page with 3D blue musical notes (eighth notes) floating off the surface             | Song Schedule, Hymnal|
+| microphone            | Vintage retro round-head microphone on a curved stand, warm copper/black color                         | Choir, Practice      |
+| speaker-large         | Wooden cabinet speaker with round woofer + tweeter, copper/terracotta body with metal screws           | Music Library        |
+| speaker-small         | Compact version of the speaker, same style, single driver                                              | Audio Player         |
+| guitar                | Acoustic guitar, warm wood body with visible strings, slightly angled 3/4 view                         | Music Library        |
+| drum-kit              | Full drum set — bass drum, snare, toms, hi-hat, cymbals. Blue shells with chrome hardware              | Music, Instruments   |
+| choir-leader          | Friendly 3D person figure in blue shirt, one arm raised (conducting), warm skin tone                   | Members, Choir       |
+| keyboard              | Electronic keyboard/synthesizer, dark body with white+black keys, yellow/orange control knobs          | Music, Instruments   |
+| choir-group           | 3-4 small 3D person figures standing together in colorful clothing (purple, blue), holding songbooks   | Members, Choir       |
+| presentation-screen   | Projector screen on stand showing colorful landscape/photo image                                       | Reports, Gallery     |
+| lyric-leader          | Speech bubble shape with "Lyric Leader" text inside, 3D rounded bubble                                | Song Schedule        |
+| offering-box          | Terracotta/copper church offering box with cross symbol and lid, 3D person placing offering            | Finance              |
+| praying-hands         | Two hands pressed together in prayer, blue sleeves, warm skin tone                                     | Dashboard, Events    |
+| bell                  | Golden church bell hanging from dark arch/yoke, slight swing angle                                     | Reminders, Alerts    |
+| photo-album           | Stack of polaroid-style photos with colorful images, slightly fanned out                               | Photo Album          |
+| calendar              | 3D desk calendar with visible date, slight page curl, warm paper color                                 | Events               |
+| cross                 | Wooden 3D cross with warm wood grain texture, soft shadow                                              | Branding, About      |
+
+### How to Generate These Icons:
+
+**AI Image Generation Prompt Template (use for each icon):**

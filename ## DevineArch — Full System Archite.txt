@@ -1,0 +1,1278 @@
+## DevineArch — Full System Architecture & Execution Flow (Deep Analysis)
+---
+
+# 1. CORE SYSTEM ARCHITECTURE
+
+## 1.1 System Layers
+
+### A. Presentation Layer
+
+* Mobile Apps (Android / iOS) – Members, Pastors
+* Web App – Diocese Admin, Church Admin, Super Admin
+* Public Portal – Guest access (limited)
+
+### B. Application Layer (Microservices)
+
+Split into independent scalable services:
+
+1. **Auth & Identity Service**
+2. **Hierarchy Management Service**
+3. **Accounting & Finance Service**
+4. **Election Engine**
+5. **Membership Service**
+6. **Notification Service (SMS/Email/Voice)**
+7. **Marketplace & Service Engine**
+8. **Content & Library Service**
+9. **Event & Booking Service**
+10. **Analytics & Monitoring Service**
+
+### C. Data Layer
+
+* MySQL (Transactional Data)
+* MongoDB (Content, Library, Media)
+* Redis (Caching, sessions, voting locks)
+* S3-compatible storage (images, PDFs, audio)
+
+### D. Integration Layer
+
+* Banking APIs
+* Payment Gateway 
+* SMS/Voice APIs (Twilio)
+* ERP integrations (Schools/Colleges)
+
+---
+
+# 2. USER HIERARCHY MODEL (CRITICAL DESIGN)
+
+## 2.1 Roles
+
+### Root Layer (Invisible System Owner)
+
+* Super Admin (you)
+* Full override access
+* Disaster recovery control
+
+### Diocese Level
+
+* Bishop (Top Authority)
+* Diocese Admin Staff
+* Committee Board
+
+### Church Level
+
+* Pastor (Chairman)
+* Secretary / Treasurer
+* Church Admin
+* Committee Members
+
+### Member Level
+
+* Verified Church Members
+* Guests (pre-approved users)
+
+---
+
+## 2.2 Hierarchy Flow
+
+```
+SUPER ADMIN(invisible)
+   ↓
+DIOCESE
+   ↓
+MOTHER CHURCH
+   ↓
+BRANCH CHURCHES
+   ↓
+MEMBERS
+```
+
+Each level:
+
+* Has its own data scope
+* Cannot access upper-level control
+* Bishop sees EVERYTHING
+
+---
+
+# 3. CORE MODULE FLOW (END-TO-END)
+
+---
+
+## 3.1 AUTHENTICATION FLOW
+
+### Registration Flow
+
+1. User signs up (Mobile App)
+2. Assigned as **Guest**
+3. Church Admin approves
+4. System generates:
+
+   * Unique Member ID
+   * Voting eligibility
+5. Role upgraded → Member
+
+### Login Flow
+
+* Token-based (JWT)
+* Role-based routing
+* Device binding for voting security
+
+---
+
+## 3.2 MANAGEMENT (DIOCESE CONTROL ENGINE)
+
+### What Bishop Can See:
+
+* All churches
+* Financial flow
+* Membership growth
+* Election results
+* Notifications
+
+### Automation:
+
+* Auto-report generation
+* AI-based anomaly detection (fraud/errors)
+* One-click announcements
+
+---
+
+## 3.3 ACCOUNTING SYSTEM (TALLY-LIKE ENGINE)
+
+### Structure:
+
+* Multi-entity ledger:
+
+  * Diocese
+  * Church
+  * School/College
+  * Rentals
+
+### Features:
+
+* Double-entry bookkeeping
+* Bank integration
+* Auto reconciliation
+* GST-ready (future)
+
+### Flow:
+
+```
+Income/Expense Entry → Ledger → Reports → Bishop Dashboard
+```
+
+### Automation:
+
+* Bulk CSV upload
+* Recurring transactions
+* AI categorization
+
+---
+
+## 3.4 DIGITAL ELECTION SYSTEM (KEY INNOVATION)
+
+### Traditional Problem:
+
+* 4 days process
+* High cost
+* Manual errors
+
+### Digital Flow:
+
+1. Election created by Diocese
+2. Eligible voters auto-filtered
+3. Secure login required
+4. One-time vote lock (blockchain-style hash optional)
+5. Live counting (hidden)
+6. Result auto-published
+
+### Security Layers:
+
+* Device lock
+* OTP verification
+* Vote encryption
+* Immutable logs
+
+### Result:
+
+* Minutes instead of days
+* Zero manpower dependency
+
+---
+
+## 3.5 MEMBERSHIP SYSTEM
+
+### Member Capabilities:
+
+* Pay subscription
+* Offerings/donations
+* Access content
+* Vote
+* Book services
+
+### Admin Capabilities:
+
+* Approve/reject members
+* Manage roles
+* Track attendance/activity
+
+---
+
+## 3.6 NOTIFICATION ENGINE
+
+### Channels:
+
+* SMS
+* Voice Call
+* Email
+* Push Notification
+
+### Use Cases:
+
+* Announcements
+* Payment reminders
+* Election alerts
+* Events
+
+### Flow:
+
+```
+Admin Trigger → Notification Service → Multi-channel Delivery
+```
+
+---
+
+## 3.7 MARKETPLACE & SERVICE ENGINE
+
+### Positioning:
+
+Secondary module (not core-facing)
+
+### Categories:
+
+1. Church Essentials
+
+   * Wine (TrinityVine)
+   * Bread
+   * Altar items
+
+2. Instruments & Audio
+
+   * Organ, Piano
+   * PA systems
+   * Lighting
+
+3. Fabric & Tailoring
+
+   * Cassocks
+   * Choir dresses
+
+4. Engineering Services
+
+   * CCTV + AI
+   * Solar installation
+   * Acoustic design
+
+5. Event Services
+
+   * Catering
+   * Event management
+
+### Flow:
+
+```
+Church/Admin → Browse → Request → Quote → Approval → Delivery → Service Support
+```
+
+---
+
+## 3.8 PRINT-ON-DEMAND SYSTEM
+
+### Products:
+
+* Greeting cards
+* Calendars
+* Books
+
+### Flow:
+
+```
+User selects template → Customize → Order → Print → Deliver
+```
+
+---
+
+## 3.9 CONTENT & LIBRARY SYSTEM
+
+### Features:
+
+* Bible (Tamil + English)
+* Audio reading
+* Sermon preparation tools
+* Search engine
+* Export to PDF/Word
+
+### Add-ons:
+
+* Daily bread
+* Kids activities
+* Music sheets
+* Choir books
+
+---
+
+## 3.10 EVENT & BOOKING SYSTEM
+
+### Members Can:
+
+* Book events
+* Request services
+* Register for programs
+
+### Church Can:
+
+* Manage bookings
+* Assign vendors
+* Track payments
+
+---
+
+# 4. DATA FLOW ARCHITECTURE
+
+## 4.1 Centralized Control + Distributed Access
+
+* Diocese = Master Control
+* Churches = Independent nodes
+* Members = Edge users
+
+### Data Flow:
+
+```
+User Action → API → Service → Database → Analytics → Dashboard
+```
+
+---
+
+# 5. AUTOMATION ENGINE (KEY DIFFERENTIATOR)
+
+## Automations:
+
+* Membership approval workflows
+* Financial auto-reports
+* Election auto-count
+* Notification triggers
+* Subscription reminders
+
+---
+
+# 6. PERMISSION SYSTEM (CRITICAL)
+
+## Model:
+
+RBAC + Scoped Access
+
+### Example:
+
+* Bishop → Full access
+* Pastor → Church-level
+* Member → Personal + limited church
+
+---
+
+# 7. SCALABILITY DESIGN
+
+## Horizontal Scaling Ready
+
+* Microservices deployable on:
+
+  * AWS EC2 / Kubernetes
+* Stateless APIs
+* Redis for performance
+
+## Multi-Diocese Future:
+
+* Tenant-based architecture
+* Each diocese = isolated tenant
+
+---
+
+# 8. REVENUE MODEL FLOW
+
+### Subscription Model:
+
+* Base Plan:
+
+  * 1 Root (Church)
+  * Limited users
+
+* Add-ons:
+
+  * SMS
+  * Voice
+  * Print
+  * Marketplace
+
+### Revenue Streams:
+
+1. SaaS subscription
+2. Marketplace commission
+3. Service contracts
+4. Print-on-demand margin
+
+---
+
+# 9. FULL SYSTEM FLOW (SIMPLIFIED)
+
+```
+User Registers
+   ↓
+Approved by Church
+   ↓
+Becomes Member
+   ↓
+Uses App (Pay / Vote / Access)
+   ↓
+Church Manages Members + Finance
+   ↓
+Diocese Monitors Everything
+   ↓
+Automation Reduces Work
+   ↓
+Marketplace & Services Add Revenue
+```
+
+---
+
+# 10. KEY DIFFERENTIATORS
+
+* Full ecosystem (not just app)
+* Digital election (major disruption)
+* Unified accounting across entities
+* Marketplace + services integration
+* Automation-first design
+* Diocese-level intelligence dashboard
+
+---
+
+# 11. BUILD PRIORITY (EXECUTION ORDER)
+
+### Phase 1 (Core)
+
+* Auth
+* Hierarchy
+* Membership
+* Basic Dashboard
+
+### Phase 2
+
+* Accounting
+* Notifications
+* Content Library
+
+### Phase 3
+
+* Election System
+* Mobile Apps
+
+### Phase 4
+
+* Marketplace
+* Print System
+* Service Engine
+
+Below is your **complete answer in 3 parts**:
+
+1. ✅ Exact GitHub repos (production-grade)
+2. ⚙️ Step-by-step procedure (how to build YOUR system)
+3. 🔐 Super Admin implementation (your exact logic)
+
+This aligns with your **multi-level architecture + hierarchy + SaaS model** 
+
+---
+
+# 🏆 1. FINAL REPO STACK (LOCK THIS)
+
+## 🔹 BASE BACKEND (START HERE)
+
+### 🌱 Spring PetClinic REST
+
+👉 [https://github.com/spring-petclinic/spring-petclinic-rest](https://github.com/spring-petclinic/spring-petclinic-rest)
+
+✔ Clean architecture
+✔ REST APIs
+✔ Docker + Swagger
+
+---
+
+## 🔹 FULL SaaS BASE
+
+### ⚡ JHipster Generator
+
+👉 [https://github.com/jhipster/generator-jhipster](https://github.com/jhipster/generator-jhipster)
+
+✔ JWT auth
+✔ React + Spring Boot
+✔ Docker + CI
+
+👉 This is your **main foundation**
+
+---
+
+## 🔹 MULTI-TENANT CORE (MANDATORY)
+
+### 🏢 Callista Multi-Tenancy Example
+
+👉 [https://github.com/callistaenterprise/blog-multitenancy](https://github.com/callistaenterprise/blog-multitenancy)
+
+✔ tenant_id isolation
+✔ SaaS-ready
+
+---
+
+## 🔹 SECURITY
+
+### 🛡️ Spring Security Samples
+
+👉 [https://github.com/spring-projects/spring-security-samples](https://github.com/spring-projects/spring-security-samples)
+
+---
+
+## 🔹 NOTIFICATIONS
+
+### 📲 Twilio Java SDK
+
+👉 [https://github.com/twilio/twilio-java](https://github.com/twilio/twilio-java)
+
+---
+
+## 🔹 ARCHITECTURE (ADVANCED)
+
+### 📦 Spring Modulith
+
+👉 [https://github.com/spring-projects/spring-modulith](https://github.com/spring-projects/spring-modulith)
+
+✔ Perfect for your modular → microservices transition
+
+---
+
+# ⚙️ 2. EXACT BUILD PROCEDURE (FOLLOW THIS)
+
+## STEP 1 — Generate Base App
+
+```bash
+npx generator-jhipster
+```
+
+Choose:
+
+* Monolith
+* JWT
+* MySQL
+* React
+* Docker
+
+👉 This gives:
+
+* backend + frontend + auth ready
+
+---
+
+## STEP 2 — Replace Architecture (IMPORTANT)
+
+From PetClinic REST:
+
+* Copy structure:
+
+```
+controller/
+service/
+repository/
+entity/
+```
+
+👉 Remove messy JHipster layers
+👉 Keep configs only
+
+---
+
+## STEP 3 — ADD MULTI-TENANCY
+
+From Callista repo:
+
+### Add:
+
+```java
+TenantContext (ThreadLocal)
+```
+
+### Modify JWT:
+
+```java
+claims.put("tenant", tenantId);
+```
+
+### Apply everywhere:
+
+```java
+entity.setTenantId(TenantContext.get());
+```
+
+👉 This enables:
+
+* multi-church SaaS
+
+---
+
+## STEP 4 — IMPLEMENT YOUR HIERARCHY
+
+From your architecture:
+
+
+Hierarchy:
+
+```
+SUPER ADMIN
+   ↓
+DIOCESE
+   ↓
+CHURCH
+   ↓
+MEMBERS
+```
+
+### DB tables:
+
+* tenants (church)
+* diocese
+* users
+* roles
+
+---
+
+## STEP 5 — SUPER ADMIN (YOUR CONTROL)
+
+### 🔐 YOUR LOGIN (IMPORTANT)
+
+Username:
+
+```
+simsonceo
+```
+
+Password:
+
+```
+Blesstima.2112
+```
+
+⚠️ DO NOT hardcode — use ENV:
+
+```bash
+SUPER_ADMIN_USERNAME=simsonceo
+SUPER_ADMIN_PASSWORD=Blesstima.2112
+```
+
+---
+
+### Code:
+
+```java
+if(username.equals(envSuperAdmin)) {
+    return jwt.generateToken("simsonceo","SUPER_ADMIN","root");
+}
+```
+
+---
+
+### Capabilities:
+
+* control ALL tenants
+* recover data
+* manage subscriptions
+* invisible in UI
+
+---
+
+## STEP 6 — ADMIN LOGIN SYSTEM
+
+### Username format:
+
+```
+churchname_city_last3digits
+```
+
+Example:
+
+```
+stgeorge's_madurai_001
+```
+
+---
+
+### Flow:
+
+1. Payment done
+2. System generates:
+
+   * username
+   * password
+3. Sent via email
+4. First login → force reset
+
+---
+
+### Code:
+
+```java
+if(user.isFirstLogin()) {
+    throw new ResetPasswordException();
+}
+```
+
+---
+
+## STEP 7 — SUBSCRIPTION SYSTEM
+
+### Table:
+
+```sql
+subscriptions
+- tenant_id
+- expiry_date
+- grace_end
+```
+
+---
+
+### Logic:
+
+```java
+if(today > expiry && today < graceEnd) {
+    showWarning();
+}
+if(today > graceEnd) {
+    blockAccess();
+}
+```
+
+---
+
+## STEP 8 — MODULE BUILD (FOLLOW ORDER)
+
+### Phase 1:
+
+* Auth
+* Hierarchy
+* Membership
+
+---
+
+### Phase 2:
+
+* Facilities (Work Orders, Assets)
+* Events + Check-in
+
+---
+
+### Phase 3:
+
+* Accounting
+* Notifications (Twilio)
+
+---
+
+### Phase 4:
+
+* Reports
+* Admin panel
+
+---
+
+## STEP 9 — TWILIO INTEGRATION
+
+```java
+Twilio.init(ACCOUNT_SID, AUTH_TOKEN);
+
+Message.creator(
+    new PhoneNumber(to),
+    new PhoneNumber(from),
+    "Message"
+).create();
+```
+
+---
+
+## STEP 10 — RUN PROJECT
+
+```bash
+mvn clean package
+docker-compose up
+```
+
+---
+
+# 🧠 3. FINAL SYSTEM YOU WILL HAVE
+
+Based on your architecture:
+
+
+You now get:
+
+✅ Multi-tenant SaaS
+✅ Diocese → Church hierarchy
+✅ Hidden Super Admin
+✅ Subscription billing control
+✅ Modular backend (microservice-ready)
+✅ Full church ecosystem
+
+---
+
+# ⚠️ IMPORTANT REALITY
+
+There is **NO single repo** that gives all this.
+
+👉 You are building:
+
+* SaaS product
+* Enterprise system
+* Multi-layer architecture
+
+So you must combine:
+
+* JHipster
+* PetClinic
+* Multi-tenant repo
+
+Repos:
+
+Here are the **exact production-grade GitHub repos** that match your locked architecture + SaaS requirements. These are the ones you should actually use (not random ones).
+
+---
+
+# 🏆 CORE BACKEND FOUNDATION (START HERE)
+
+## 🌱 Spring PetClinic REST
+
+👉 [https://github.com/spring-petclinic/spring-petclinic-rest](https://github.com/spring-petclinic/spring-petclinic-rest)
+
+**Why this**
+
+* Already REST-based (better than basic PetClinic)
+* Has:
+
+  * OpenAPI
+  * Docker
+  * Tests
+* Clean layered architecture
+
+👉 Use for:
+
+* Base backend structure
+* Controller → Service → Repository pattern
+
+---
+
+# ⚡ FULL SaaS GENERATOR (FASTEST BUILD)
+
+## ⚡ JHipster Generator
+
+👉 [https://github.com/jhipster/generator-jhipster](https://github.com/jhipster/generator-jhipster)
+
+**Why**
+
+* Gives:
+
+  * JWT auth
+  * React frontend
+  * Docker
+  * CI/CD
+  * production configs
+
+👉 This becomes your **main project base**
+
+---
+
+# 🧠 MULTI-TENANT (MANDATORY FOR YOUR MODEL)
+
+## 🏢 Callista Multi-Tenancy Example
+
+👉 [https://github.com/callistaenterprise/blog-multitenancy](https://github.com/callistaenterprise/blog-multitenancy)
+
+**Why**
+
+* Proper tenant isolation
+* Industry-standard approach
+
+👉 Use for:
+
+* tenant_id filtering
+* SaaS architecture
+
+---
+
+# 🔐 SECURITY + AUTH (ENTERPRISE LEVEL)
+
+## 🛡️ Spring Security Samples
+
+👉 [https://github.com/spring-projects/spring-security-samples](https://github.com/spring-projects/spring-security-samples)
+
+**Why**
+
+* JWT + OAuth patterns
+* Production security flows
+
+---
+
+## 🔑 Spring Authorization Server
+
+👉 [https://github.com/spring-projects/spring-authorization-server](https://github.com/spring-projects/spring-authorization-server)
+
+**Why**
+
+* Needed later for:
+
+  * SSO
+  * enterprise auth
+
+---
+
+# 🔔 NOTIFICATION (TWILIO)
+
+## 📲 Twilio Java SDK
+
+👉 [https://github.com/twilio/twilio-java](https://github.com/twilio/twilio-java)
+
+**Why**
+
+* SMS + WhatsApp
+* Used in production systems
+
+---
+
+# 📊 OPTIONAL BUT HIGH VALUE
+
+## 📦 Spring Modulith
+
+👉 [https://github.com/spring-projects/spring-modulith](https://github.com/spring-projects/spring-modulith)
+
+**Why**
+
+* Perfect for your architecture:
+
+  * modular now
+  * microservices later
+
+---
+
+# 🧩 HOW THESE FIT YOUR SYSTEM
+
+Your architecture → Repo mapping:
+
+| System Part     | Repo                    |
+| --------------- | ----------------------- |
+| Core backend    | PetClinic REST          |
+| Full SaaS base  | JHipster                |
+| Multi-tenant    | Callista repo           |
+| Security        | Spring Security Samples |
+| Advanced auth   | Authorization Server    |
+| Notifications   | Twilio SDK              |
+| Modular scaling | Spring Modulith         |
+
+---
+
+# 🚀 EXACT BUILD FLOW (NO CONFUSION)
+
+### STEP 1 (Base)
+
+Use:
+
+```bash
+npx generator-jhipster
+```
+
+---
+
+### STEP 2 (Structure fix)
+
+Apply:
+
+* PetClinic REST structure
+
+---
+
+### STEP 3 (Multi-tenant)
+
+Integrate:
+
+* Callista repo logic
+
+---
+
+### STEP 4 (Security)
+
+Enhance with:
+
+* Spring Security Samples
+
+---
+
+### STEP 5 (Notifications)
+
+Add:
+
+* Twilio SDK
+
+---
+
+# ⚠️ IMPORTANT TRUTH
+
+There is **NO single repo** that gives:
+
+* multi-tenant SaaS
+* church system
+* subscription billing
+* full modules
+
+👉 That’s why you combine these.
+
+---
+
+# 🧠 FINAL STACK (LOCK THIS)
+
+* JHipster → base
+* PetClinic REST → structure
+* Callista → multi-tenant
+* Spring Security → auth
+* Twilio → notifications
+* Modulith → architecture
+
+
+ You want to **replace Stripe with Indian-ready payment (Razorpay/UPI etc.) inside your architecture + repos + build flow**. I’ll give you a **clean production replacement plan + exact repo + code infusion**, aligned with your system. 
+
+---
+
+# 🇮🇳 REPLACE STRIPE → INDIA STACK (FINAL DECISION)
+
+## 🥇 PRIMARY (USE THIS)
+
+### Razorpay
+
+👉 [https://github.com/razorpay/razorpay-java](https://github.com/razorpay/razorpay-java)
+
+✔ Subscriptions (IMPORTANT for your SaaS)
+✔ UPI + Cards + Net Banking
+✔ Webhooks
+✔ Easy Spring Boot integration
+
+---
+
+## 🥈 SECONDARY (OPTIONAL)
+
+### Cashfree
+
+👉 [https://github.com/cashfree/cashfree-sdk-java](https://github.com/cashfree/cashfree-sdk-java)
+
+✔ Better payouts
+✔ Backup gateway
+
+---
+
+## 🧾 DONATIONS (DIRECT UPI)
+
+Use:
+
+* Static / Dynamic UPI QR
+* No gateway required
+
+---
+
+# 🏗️ WHERE TO MODIFY IN YOUR SYSTEM
+
+From your architecture:
+
+
+Replace in:
+
+### ❌ OLD
+
+```id="old"
+Payment Gateway (Stripe)
+```
+
+### ✅ NEW
+
+```id="new"
+Payment Gateway (Razorpay)
+UPI QR (Direct Donations)
+```
+
+---
+
+# 🧩 ADD NEW PAYMENT SERVICE
+
+## 📁 New Module
+
+```id="mod"
+payment/
+  ├── controller/
+  ├── service/
+  ├── integration/
+  ├── dto/
+```
+
+---
+
+# ⚙️ BACKEND IMPLEMENTATION (SPRING BOOT)
+
+## 1️⃣ Add Dependency
+
+```xml id="razorxml"
+<dependency>
+  <groupId>com.razorpay</groupId>
+  <artifactId>razorpay-java</artifactId>
+  <version>1.4.3</version>
+</dependency>
+```
+
+---
+
+## 2️⃣ Service Layer
+
+```java id="razorservice"
+@Service
+public class RazorpayService {
+
+    private RazorpayClient client;
+
+    public RazorpayService() throws RazorpayException {
+        this.client = new RazorpayClient("KEY", "SECRET");
+    }
+
+    public String createOrder(int amount) throws RazorpayException {
+
+        JSONObject options = new JSONObject();
+        options.put("amount", amount * 100);
+        options.put("currency", "INR");
+
+        Order order = client.orders.create(options);
+        return order.toString();
+    }
+}
+```
+
+---
+
+## 3️⃣ Controller
+
+```java id="razorcontroller"
+@RestController
+@RequestMapping("/payments")
+public class PaymentController {
+
+    @Autowired
+    private RazorpayService service;
+
+    @PostMapping("/create-order")
+    public String create(@RequestParam int amount) throws Exception {
+        return service.createOrder(amount);
+    }
+}
+```
+
+---
+
+# 🔁 SUBSCRIPTION FLOW (YOUR SaaS MODEL)
+
+### Flow:
+
+```id="flow"
+Admin Payment → Razorpay → Webhook → Activate Tenant
+```
+
+---
+
+## Webhook Example
+
+```java id="webhook"
+@PostMapping("/webhook")
+public void webhook(@RequestBody String payload) {
+    // verify signature
+    // activate subscription
+}
+```
+
+---
+
+# 💰 DONATION FLOW (NO GATEWAY)
+
+## Generate UPI QR
+
+```text id="upi"
+upi://pay?pa=yourupi@bank&pn=Church&am=100
+```
+
+👉 Use in:
+
+* mobile app
+* print QR
+* church display
+
+---
+
+# 🔗 CONNECT WITH YOUR MODULES
+
+From your system modules: 
+
+### Replace:
+
+| Module                  | Payment      |
+| ----------------------- | ------------ |
+| Membership subscription | Razorpay     |
+| Diocese fees            | Razorpay     |
+| Donations               | UPI / Manual |
+| Marketplace             | Razorpay     |
+| Services                | Razorpay     |
+
+---
+
+# 🧠 FINAL PAYMENT ARCHITECTURE
+
+```id="arch"
+User → Razorpay API → Payment Success
+     ↓
+Webhook → Backend → Subscription Activate
+     ↓
+Tenant Access Enabled
+```
+
+---
+
+# ⚠️ CRITICAL RULES
+
+❌ Do NOT:
+
+* hardcode keys
+* trust frontend payment success
+
+✔ Always:
+
+* verify webhook
+* validate signature
+* update DB only from backend
+
+---
+
+# 🚀 FINAL STACK (UPDATED)
+
+| Layer          | Tech        |
+| -------------- | ----------- |
+| SaaS Billing   | Razorpay    |
+| Donations      | UPI QR      |
+| Backup Gateway | Cashfree    |
+| Notifications  | Twilio      |
+| Backend        | Spring Boot |
+| DB             | MySQL       |
+
+
+
+vintage massive Anglican cathedral church with stunning architecture realistic visual
